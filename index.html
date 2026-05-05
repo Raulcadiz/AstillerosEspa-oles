@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Astilleros Españoles · Guía de la Privatización</title>
+<meta name="description" content="Guía completa sobre la privatización de astilleros: responsables, datos, marco legal y vías de acción para trabajadores.">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+/* ═══════════════════════════════════════════
+   BASE — mobile-first, Android optimizado
+═══════════════════════════════════════════ */
+:root {
+  --rojo:     #7a1e1e;
+  --rojo-cl:  #fde8e8;
+  --verde:    #1a5c35;
+  --verde-cl: #e2f2ea;
+  --azul:     #1a3f7a;
+  --azul-cl:  #e2eaf6;
+  --dorado:   #7a5010;
+  --dorado-cl:#fdf3e0;
+  --gris-fondo:#f3f0e8;
+  --blanco:   #ffffff;
+  --texto:    #1a2226;
+  --texto-2:  #3a4a50;
+  --borde:    #d4d0c8;
+  --radio:    14px;
+  --sombra:   0 4px 16px rgba(0,0,0,0.09);
+  --font:     'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--gris-fondo);
+  font-family: var(--font);
+  color: var(--texto);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ──────────────────── SKIP LINK ──────────────────── */
+.skip-link {
+  position: absolute; top: -50px; left: 0;
+  background: var(--rojo); color: #fff;
+  padding: 0.6rem 1rem; font-size: 1rem;
+  border-radius: 0 0 8px 0; z-index: 9999;
+  text-decoration: none; transition: top .2s;
+}
+.skip-link:focus { top: 0; }
+
+/* ──────────────────── HERO ──────────────────── */
+.hero {
+  background: linear-gradient(135deg, #1a0808 0%, #3d0e0e 50%, #1a2226 100%);
+  color: #fff;
+  padding: 2rem 1.2rem 1.8rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.hero-title {
+  font-size: clamp(1.5rem, 5vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+.hero-title span { color: #e08080; }
+.hero-sub {
+  font-size: 0.95rem;
+  opacity: 0.85;
+  margin-bottom: 1.4rem;
+}
+.hero-chips {
+  display: flex; flex-wrap: wrap; gap: 0.5rem;
+}
+.chip {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25);
+  color: #fff;
+  padding: 0.3rem 0.75rem;
+  border-radius: 30px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.chip.rojo  { background: rgba(220,60,60,0.3); border-color: rgba(220,100,100,0.5); }
+.chip.verde { background: rgba(40,160,80,0.3); border-color: rgba(60,180,100,0.5); }
+
+/* ──────────────────── NAV STICKY ──────────────────── */
+.sticky-nav {
+  position: sticky; top: 0; z-index: 200;
+  background: #1a2226;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.sticky-nav::-webkit-scrollbar { display: none; }
+.sticky-nav ul {
+  display: flex; list-style: none;
+  min-width: max-content;
+  padding: 0 0.4rem;
+}
+.sticky-nav a {
+  display: flex; align-items: center; gap: 0.35rem;
+  color: #ccc;
+  padding: 0 1rem;
+  height: 48px;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+  transition: color .2s, border-color .2s;
+}
+.sticky-nav a:hover,
+.sticky-nav a:focus,
+.sticky-nav a.activo {
+  color: #fff;
+  border-bottom-color: #e08080;
+}
+
+/* ──────────────────── WRAPPER ──────────────────── */
+.wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.2rem;
+}
+
+/* ──────────────────── SECCIONES ──────────────────── */
+section {
+  margin-bottom: 2.5rem;
+}
+.sec-title {
+  display: flex; align-items: center; gap: 0.6rem;
+  font-size: clamp(1.2rem, 4vw, 1.6rem);
+  font-weight: 800;
+  color: var(--rojo);
+  border-left: 5px solid var(--rojo);
+  padding: 0.5rem 0.8rem;
+  background: #fff;
+  border-radius: 0 var(--radio) var(--radio) 0;
+  margin-bottom: 1.2rem;
+  box-shadow: var(--sombra);
+}
+.sec-title.verde { color: var(--verde); border-left-color: var(--verde); }
+.sec-title.azul  { color: var(--azul);  border-left-color: var(--azul); }
+
+/* ──────────────────── CARDS ──────────────────── */
+.card {
+  background: var(--blanco);
+  border-radius: var(--radio);
+  padding: 1.2rem;
+  box-shadow: var(--sombra);
+  border: 1px solid var(--borde);
+  margin-bottom: 1rem;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+@media (min-width: 640px) {
+  .grid-2 { grid-template-columns: 1fr 1fr; }
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+@media (min-width: 640px) {
+  .grid-3 { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 860px) {
+  .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+}
+
+/* ──────────────────── STATS HERO ──────────────────── */
+.stats-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+}
+@media (min-width: 640px) {
+  .stats-row { grid-template-columns: repeat(4, 1fr); }
+}
+.stat-box {
+  background: var(--blanco);
+  border-radius: var(--radio);
+  padding: 1rem 0.8rem;
+  text-align: center;
+  box-shadow: var(--sombra);
+  border-top: 4px solid var(--rojo);
+}
+.stat-box.v { border-top-color: var(--verde); }
+.stat-box.a { border-top-color: var(--azul); }
+.stat-box.d { border-top-color: var(--dorado); }
+.stat-n {
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  font-weight: 900;
+  color: var(--rojo);
+  display: block;
+  line-height: 1.1;
+}
+.stat-box.v .stat-n { color: var(--verde); }
+.stat-box.a .stat-n { color: var(--azul); }
+.stat-box.d .stat-n { color: var(--dorado); }
+.stat-label {
+  font-size: 0.72rem;
+  color: var(--texto-2);
+  margin-top: 0.2rem;
+  font-weight: 600;
+}
+
+/* ──────────────────── CRONOLOGÍA ──────────────────── */
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+}
+.timeline::before {
+  content: '';
+  position: absolute; left: 0.6rem; top: 0; bottom: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, var(--rojo), var(--azul));
+  border-radius: 2px;
+}
+.tl-item {
+  position: relative;
+  margin-bottom: 1.4rem;
+}
+.tl-dot {
+  position: absolute;
+  left: -1.7rem;
+  top: 0.15rem;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--blanco);
+  border: 3px solid var(--rojo);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.55rem;
+  font-weight: 900;
+  color: var(--rojo);
+  z-index: 1;
+}
+.tl-dot.verde { border-color: var(--verde); color: var(--verde); }
+.tl-dot.azul  { border-color: var(--azul); color: var(--azul); }
+.tl-dot.dorado{ border-color: var(--dorado); color: var(--dorado); }
+.tl-fecha {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--rojo);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.2rem;
+}
+.tl-fecha.verde  { color: var(--verde); }
+.tl-fecha.azul   { color: var(--azul); }
+.tl-fecha.dorado { color: var(--dorado); }
+.tl-titulo {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--texto);
+  margin-bottom: 0.15rem;
+}
+.tl-desc {
+  font-size: 0.85rem;
+  color: var(--texto-2);
+}
+
+/* ──────────────────── PERSONAS ──────────────────── */
+.persona-card {
+  background: var(--blanco);
+  border-radius: var(--radio);
+  padding: 1rem 1rem 0.8rem;
+  box-shadow: var(--sombra);
+  border: 1px solid var(--borde);
+  border-top: 5px solid var(--rojo);
+}
+.persona-card.verde { border-top-color: var(--verde); }
+.persona-card.azul  { border-top-color: var(--azul); }
+.persona-avatar {
+  width: 52px; height: 52px;
+  background: var(--rojo-cl);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+  color: var(--rojo);
+  flex-shrink: 0;
+}
+.persona-card.verde .persona-avatar { background: var(--verde-cl); color: var(--verde); }
+.persona-card.azul  .persona-avatar { background: var(--azul-cl);  color: var(--azul); }
+.persona-header {
+  display: flex; align-items: center; gap: 0.8rem;
+  margin-bottom: 0.6rem;
+}
+.persona-nombre { font-size: 0.95rem; font-weight: 800; }
+.persona-cargo  { font-size: 0.75rem; color: var(--texto-2); margin-top: 0.1rem; }
+.persona-body   { font-size: 0.83rem; color: var(--texto-2); }
+.persona-puerta {
+  margin-top: 0.6rem;
+  background: var(--dorado-cl);
+  border-left: 3px solid var(--dorado);
+  padding: 0.4rem 0.6rem;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.78rem;
+  color: #5a3800;
+}
+
+/* ──────────────────── TABLA RESPONSIVE ──────────────────── */
+.tabla-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  background: var(--blanco);
+}
+caption {
+  text-align: left;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 0.8rem 1rem;
+  background: var(--blanco);
+  border-bottom: 2px solid var(--borde);
+  color: var(--texto);
+}
+th {
+  background: #1a2226;
+  color: #fff;
+  padding: 0.7rem 0.8rem;
+  text-align: left;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+td {
+  padding: 0.65rem 0.8rem;
+  border-bottom: 1px solid #eee;
+  vertical-align: top;
+}
+tr:nth-child(even) td { background: #f8f7f3; }
+
+/* ──────────────────── BADGES ──────────────────── */
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.badge-rojo   { background: var(--rojo-cl);   color: var(--rojo);   border: 1px solid #c87070; }
+.badge-verde  { background: var(--verde-cl);  color: var(--verde);  border: 1px solid #6ab890; }
+.badge-dorado { background: var(--dorado-cl); color: var(--dorado); border: 1px solid #c09050; }
+.badge-grave  { background: var(--rojo-cl); color: var(--rojo); border: 1px solid #c87070; font-size: 0.68rem; padding: 0.1rem 0.45rem; }
+.badge-mod    { background: var(--dorado-cl); color: var(--dorado); border: 1px solid #c09050; font-size: 0.68rem; padding: 0.1rem 0.45rem; }
+
+/* ──────────────────── GRÁFICOS ──────────────────── */
+.chart-box {
+  background: var(--blanco);
+  border-radius: var(--radio);
+  padding: 1rem;
+  box-shadow: var(--sombra);
+  border: 1px solid var(--borde);
+  margin-bottom: 1rem;
+}
+.chart-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--texto);
+  margin-bottom: 0.8rem;
+  display: flex; align-items: center; gap: 0.4rem;
+}
+.chart-desc {
+  font-size: 0.78rem;
+  color: var(--texto-2);
+  background: #f3f0e8;
+  padding: 0.5rem 0.7rem;
+  border-radius: 8px;
+  margin-top: 0.7rem;
+}
+.fuente {
+  font-size: 0.7rem;
+  color: #888;
+  margin-top: 0.4rem;
+}
+
+/* ──────────────────── ACORDEÓN ──────────────────── */
+details {
+  background: var(--blanco);
+  border-radius: var(--radio);
+  border: 1px solid var(--borde);
+  margin-bottom: 0.7rem;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+summary {
+  display: flex; align-items: center; gap: 0.6rem;
+  padding: 1rem 1.1rem;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--texto);
+  list-style: none;
+  min-height: 54px;
+  user-select: none;
+  -webkit-user-select: none;
+  background: var(--blanco);
+}
+summary::-webkit-details-marker { display: none; }
+summary::after {
+  content: '＋';
+  margin-left: auto;
+  font-size: 1.1rem;
+  color: var(--rojo);
+  transition: transform .25s;
+  flex-shrink: 0;
+}
+details[open] summary::after { content: '－'; }
+details[open] summary {
+  border-bottom: 2px solid var(--rojo);
+  background: var(--rojo-cl);
+  color: var(--rojo);
+}
+details.verde[open] summary {
+  border-bottom-color: var(--verde);
+  background: var(--verde-cl);
+  color: var(--verde);
+}
+details.verde[open] summary::after { color: var(--verde); }
+details.azul[open] summary {
+  border-bottom-color: var(--azul);
+  background: var(--azul-cl);
+  color: var(--azul);
+}
+details.azul[open] summary::after { color: var(--azul); }
+.detail-body {
+  padding: 1rem 1.2rem 1.1rem;
+}
+.legal-item {
+  padding: 0.55rem 0;
+  border-bottom: 1px solid #eee;
+  font-size: 0.87rem;
+}
+.legal-item:last-child { border-bottom: none; }
+.art {
+  font-weight: 800;
+  font-family: monospace;
+  font-size: 0.82rem;
+  color: var(--rojo);
+  background: var(--rojo-cl);
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  margin-right: 0.3rem;
+  display: inline-block;
+}
+.art.verde { color: var(--verde); background: var(--verde-cl); }
+.art.azul  { color: var(--azul);  background: var(--azul-cl); }
+
+/* ──────────────────── GUÍA DE ACTUACIÓN ──────────────────── */
+.fase {
+  background: var(--blanco);
+  border-radius: var(--radio);
+  padding: 1.1rem 1.2rem;
+  box-shadow: var(--sombra);
+  border: 1px solid var(--borde);
+  margin-bottom: 0.8rem;
+  border-left: 6px solid var(--rojo);
+  position: relative;
+}
+.fase.verde  { border-left-color: var(--verde); }
+.fase.azul   { border-left-color: var(--azul); }
+.fase.dorado { border-left-color: var(--dorado); }
+.fase-num {
+  position: absolute;
+  top: 0.9rem; right: 1rem;
+  width: 32px; height: 32px;
+  background: var(--rojo);
+  color: #fff;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+.fase.verde  .fase-num { background: var(--verde); }
+.fase.azul   .fase-num { background: var(--azul); }
+.fase.dorado .fase-num { background: var(--dorado); }
+.fase-plazo {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--rojo);
+  margin-bottom: 0.2rem;
+}
+.fase.verde  .fase-plazo { color: var(--verde); }
+.fase.azul   .fase-plazo { color: var(--azul); }
+.fase.dorado .fase-plazo { color: var(--dorado); }
+.fase-titulo {
+  font-size: 1rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  padding-right: 2.5rem;
+}
+.fase ul {
+  list-style: none;
+  font-size: 0.87rem;
+  color: var(--texto-2);
+}
+.fase ul li {
+  padding: 0.3rem 0;
+  padding-left: 1.4rem;
+  position: relative;
+  border-bottom: 1px solid #f0ede5;
+}
+.fase ul li:last-child { border-bottom: none; }
+.fase ul li::before {
+  content: '✓';
+  position: absolute; left: 0;
+  color: var(--verde);
+  font-weight: 900;
+}
+
+/* ──────────────────── RECURSOS ──────────────────── */
+.recurso-card {
+  background: var(--blanco);
+  border-radius: var(--radio);
+  padding: 1rem 1.1rem;
+  box-shadow: var(--sombra);
+  border: 1px solid var(--borde);
+  display: flex; align-items: flex-start; gap: 0.8rem;
+}
+.recurso-icon {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+.recurso-icon.r { background: var(--rojo-cl); color: var(--rojo); }
+.recurso-icon.v { background: var(--verde-cl); color: var(--verde); }
+.recurso-icon.a { background: var(--azul-cl); color: var(--azul); }
+.recurso-icon.d { background: var(--dorado-cl); color: var(--dorado); }
+.recurso-nombre { font-size: 0.9rem; font-weight: 700; }
+.recurso-dato   { font-size: 0.82rem; color: var(--texto-2); margin-top: 0.15rem; }
+.recurso-dato a { color: var(--azul); text-decoration: underline; }
+.tel-link {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  background: var(--verde);
+  color: #fff;
+  padding: 0.35rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  margin-top: 0.4rem;
+}
+.tel-link:focus { outline: 3px solid var(--verde); outline-offset: 3px; }
+
+/* ──────────────────── ALERTA / HIGHLIGHT ──────────────────── */
+.alerta {
+  background: var(--rojo-cl);
+  border-left: 5px solid var(--rojo);
+  padding: 0.9rem 1rem;
+  border-radius: 0 var(--radio) var(--radio) 0;
+  font-size: 0.9rem;
+  color: #3a1010;
+  margin: 1rem 0;
+}
+.alerta-verde {
+  background: var(--verde-cl);
+  border-left: 5px solid var(--verde);
+  padding: 0.9rem 1rem;
+  border-radius: 0 var(--radio) var(--radio) 0;
+  font-size: 0.9rem;
+  color: #0f2e1c;
+  margin: 1rem 0;
+}
+
+/* ──────────────────── FOCO (WCAG 2.4.7) ──────────────────── */
+a:focus, button:focus, summary:focus, [tabindex]:focus {
+  outline: 3px solid var(--verde);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ──────────────────── FOOTER ──────────────────── */
+footer {
+  background: #1a2226;
+  color: #aaa;
+  text-align: center;
+  padding: 1.8rem 1.2rem;
+  font-size: 0.8rem;
+  line-height: 1.8;
+}
+footer strong { color: #ddd; }
+
+/* ──────────────────── SR-ONLY ──────────────────── */
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+/* ──────────────────── FADE-IN SCROLL ──────────────────── */
+.fade-in {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .45s ease, transform .45s ease;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: none;
+}
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Saltar al contenido principal</a>
+
+<!-- ═══════════════════════ HERO ═══════════════════════ -->
+<header class="hero">
+  <div class="hero-title">
+    <i class="fas fa-ship" aria-hidden="true"></i>
+    Astilleros Españoles<br><span>La privatización que desguazó un pueblo</span>
+  </div>
+  <p class="hero-sub">Cronología · Culpables · Datos · Marco legal · Guía de acción para trabajadores</p>
+  <div class="hero-chips">
+    <span class="chip rojo">1.900 M€ públicos gastados</span>
+    <span class="chip rojo">9,7 M€ recuperados</span>
+    <span class="chip">–4.418 empleos directos</span>
+    <span class="chip verde">7 vías legales abiertas</span>
+  </div>
+</header>
+
+<!-- ═══════════════════════ NAV STICKY ═══════════════════════ -->
+<nav class="sticky-nav" aria-label="Secciones del documento">
+  <ul>
+    <li><a href="#sec-stats"       aria-label="Cifras clave"><i class="fas fa-chart-bar" aria-hidden="true"></i> Cifras</a></li>
+    <li><a href="#sec-cronologia"  aria-label="Cronología"><i class="fas fa-clock" aria-hidden="true"></i> Cronología</a></li>
+    <li><a href="#sec-culpables"   aria-label="Culpables y nombres"><i class="fas fa-user-tie" aria-hidden="true"></i> Culpables</a></li>
+    <li><a href="#sec-desguace"    aria-label="Astilleros vendidos"><i class="fas fa-industry" aria-hidden="true"></i> Desguace</a></li>
+    <li><a href="#sec-graficos"    aria-label="Gráficos de datos"><i class="fas fa-chart-line" aria-hidden="true"></i> Gráficos</a></li>
+    <li><a href="#sec-legal"       aria-label="Marco legal"><i class="fas fa-gavel" aria-hidden="true"></i> Legal</a></li>
+    <li><a href="#sec-guia"        aria-label="Guía de actuación"><i class="fas fa-route" aria-hidden="true"></i> Guía</a></li>
+    <li><a href="#sec-recursos"    aria-label="Recursos y contactos"><i class="fas fa-phone" aria-hidden="true"></i> Recursos</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════════════════ MAIN ═══════════════════════ -->
+<main id="main">
+<div class="wrap">
+
+<!-- ── CIFRAS CLAVE ── -->
+<section id="sec-stats" aria-labelledby="t-stats">
+  <h2 class="sec-title" id="t-stats"><i class="fas fa-chart-bar" aria-hidden="true"></i> Cifras clave</h2>
+  <div class="stats-row" role="list" aria-label="Estadísticas principales">
+    <div class="stat-box"    role="listitem"><span class="stat-n" aria-label="1.200 millones de euros">1.200 M€</span><span class="stat-label">Ayudas ilegales PP a devolver a la UE</span></div>
+    <div class="stat-box"    role="listitem"><span class="stat-n" aria-label="1.900 millones de euros">1.900 M€</span><span class="stat-label">Coste total reestructuración pública</span></div>
+    <div class="stat-box v"  role="listitem"><span class="stat-n" aria-label="9 coma 7 millones de euros">9,7 M€</span><span class="stat-label">Ingresos totales por venta de astilleros</span></div>
+    <div class="stat-box a"  role="listitem"><span class="stat-n" aria-label="4.418 empleos">-4.418</span><span class="stat-label">Empleos directos destruidos 1999-2009</span></div>
+    <div class="stat-box d"  role="listitem"><span class="stat-n">1.300 M€</span><span class="stat-label">Destinados a ERE y prejubilaciones</span></div>
+    <div class="stat-box"    role="listitem"><span class="stat-n">4</span><span class="stat-label">Astilleros vendidos en 2006</span></div>
+    <div class="stat-box v"  role="listitem"><span class="stat-n">3</span><span class="stat-label">De 4 compradores quebraron en 3 años</span></div>
+    <div class="stat-box a"  role="listitem"><span class="stat-n">7</span><span class="stat-label">Vías legales disponibles hoy</span></div>
+  </div>
+  <div class="alerta">
+    <strong>La trampa:</strong> España gastó <strong>196 veces</strong> más dinero público en destruir la industria naval civil que lo que ingresó por su venta. Ni en el peor negocio privado se haría así.
+  </div>
+</section>
+
+<!-- ── CRONOLOGÍA ── -->
+<section id="sec-cronologia" aria-labelledby="t-crono">
+  <h2 class="sec-title" id="t-crono"><i class="fas fa-clock" aria-hidden="true"></i> Cronología documentada</h2>
+  <div class="card fade-in">
+    <div class="timeline" role="list">
+
+      <div class="tl-item" role="listitem">
+        <div class="tl-dot" aria-hidden="true">PP</div>
+        <p class="tl-fecha">1996-2000</p>
+        <p class="tl-titulo">PP concede ayudas de Estado masivas a IZAR (fusión AESA-Bazán)</p>
+        <p class="tl-desc">El gobierno de Aznar financia la fusión con fondos públicos incompatibles con la normativa europea. La Comisión inicia investigación formal. Importe comprometido: <strong>+1.200 M€</strong>.</p>
+      </div>
+
+      <div class="tl-item" role="listitem">
+        <div class="tl-dot azul" aria-hidden="true">UE</div>
+        <p class="tl-fecha azul">Julio 2002</p>
+        <p class="tl-titulo">La Comisión Europea abre expediente formal a España</p>
+        <p class="tl-desc">Decisión C(2002) 2604: inicia procedimiento por ayudas de Estado ilegales a IZAR. España tiene 60 días para responder.</p>
+      </div>
+
+      <div class="tl-item" role="listitem">
+        <div class="tl-dot azul" aria-hidden="true">UE</div>
+        <p class="tl-fecha azul">Junio 2004</p>
+        <p class="tl-titulo">Decisión Comisión 2005/565/CE: ayudas declaradas ilegales</p>
+        <p class="tl-desc">La UE exige la devolución de <strong>1.200 M€</strong> más intereses. El nuevo gobierno Zapatero hereda la deuda creada por el PP pero ejecuta el rescate con dinero de todos los contribuyentes.</p>
+      </div>
+
+      <div class="tl-item" role="listitem">
+        <div class="tl-dot" aria-hidden="true">ZP</div>
+        <p class="tl-fecha">2005</p>
+        <p class="tl-titulo">PSOE (Montilla) autoriza la segregación de la rama civil de Navantia</p>
+        <p class="tl-desc">Se separan los astilleros civiles de los militares (Navantia). Los civiles quedan bajo SEPI para su "reestructuración" (venta). CCOO lo denuncia como "privatización encubierta".</p>
+      </div>
+
+      <div class="tl-item" role="listitem">
+        <div class="tl-dot" aria-hidden="true">!</div>
+        <p class="tl-fecha">Enero-Julio 2006</p>
+        <p class="tl-titulo">Venta de los 4 astilleros civiles por 9,7 M€ en total</p>
+        <p class="tl-desc">Sevilla (4 M€), Gijón-Juliana (3,7 M€), Sestao/La Naval (2 M€), Manises/Motores. Tasaciones independientes nunca publicadas íntegramente. CCOO y UGT impugnan sin éxito el proceso.</p>
+      </div>
+
+      <div class="tl-item" role="listitem">
+        <div class="tl-dot" aria-hidden="true">!!</div>
+        <p class="tl-fecha">13-14 Julio 2006</p>
+        <p class="tl-titulo">Protestas en Sevilla — 30 heridos y 2 detenidos por cargas policiales</p>
+        <p class="tl-desc">Trabajadores se concentran frente a los juzgados y el Ayuntamiento. La policía carga. Los sindicatos denuncian "criminalización de la protesta laboral". Posible vulneración arts. 21 y 28 CE.</p>
+      </div>
+
+      <div class="tl-item" role="listitem">
+        <div class="tl-dot" aria-hidden="true">X</div>
+        <p class="tl-fecha">2009</p>
+        <p class="tl-titulo">Quiebra en cadena: Astilleros de Huelva y Juliana en concurso de acreedores</p>
+        <p class="tl-desc">Dos de los cuatro compradores quiebran en menos de 3 años. Los trabajadores que no tomaron el ERE quedan en el limbo. La Junta de Andalucía inicia rescate parcial con más dinero público.</p>
+      </div>
+
+      <div class="tl-item" role="listitem">
+        <div class="tl-dot dorado" aria-hidden="true">JA</div>
+        <p class="tl-fecha dorado">2012</p>
+        <p class="tl-titulo">Junta de Andalucía crea Astilleros del Guadalquivir (empresa pública)</p>
+        <p class="tl-desc">Recuperación parcial con fracción de la plantilla histórica. El ciclo se completa: se privatizó, quebró, y se re-publicizó. Pero los trabajadores intermedios lo perdieron todo.</p>
+      </div>
+
+      <div class="tl-item" role="listitem">
+        <div class="tl-dot" aria-hidden="true">X</div>
+        <p class="tl-fecha">2017</p>
+        <p class="tl-titulo">La Naval de Sestao entra en concurso de acreedores</p>
+        <p class="tl-desc">El tercer comprador principal quiebra. 11 años después de la venta, el balance es demoledor: de 4 compradores, 3 en concurso y 1 con reutilización parcial.</p>
+      </div>
+
+      <div class="tl-item" role="listitem">
+        <div class="tl-dot verde" aria-hidden="true">→</div>
+        <p class="tl-fecha verde">2024-2026</p>
+        <p class="tl-titulo">El marco jurídico europeo permite reindustrialización subvencionada</p>
+        <p class="tl-desc">El Reglamento UE 651/2014 y la directiva de transición verde permiten ayudas al naval estratégico. Navantia recupera contratos de defensa. La Bahía de Cádiz, zona de promoción económica.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── CULPABLES Y NOMBRES ── -->
+<section id="sec-culpables" aria-labelledby="t-culpables">
+  <h2 class="sec-title" id="t-culpables"><i class="fas fa-user-tie" aria-hidden="true"></i> Los nombres y sus responsabilidades</h2>
+  <p style="font-size:0.88rem; color:var(--texto-2); margin-bottom:1rem;">Personas documentadas con cargo activo en la toma de decisiones. Datos contrastados con fuentes públicas.</p>
+  <div class="grid-2 fade-in">
+
+    <div class="persona-card">
+      <div class="persona-header">
+        <div class="persona-avatar"><i class="fas fa-user" aria-hidden="true"></i></div>
+        <div>
+          <p class="persona-nombre">José María Aznar</p>
+          <p class="persona-cargo">Presidente del Gobierno (PP, 1996-2004)</p>
+        </div>
+      </div>
+      <p class="persona-body">Su gobierno otorgó las ayudas de Estado ilegales a la fusión AESA-Bazán que derivó en IZAR. Conocía el dictamen previo de la Comisión Europea. Comprometió 1.200 M€ del erario público en operaciones declaradas incompatibles con el mercado interior.</p>
+      <div class="persona-puerta"><i class="fas fa-door-open" aria-hidden="true"></i> <strong>Puerta giratoria:</strong> consejero en Endesa y asesor de News Corporation (Murdoch) tras dejar el gobierno.</div>
+    </div>
+
+    <div class="persona-card">
+      <div class="persona-header">
+        <div class="persona-avatar"><i class="fas fa-user" aria-hidden="true"></i></div>
+        <div>
+          <p class="persona-nombre">Rodrigo Rato</p>
+          <p class="persona-cargo">Vicepresidente Económico y Ministro de Economía (PP, 1996-2004)</p>
+        </div>
+      </div>
+      <p class="persona-body">Supervisó y aprobó las ayudas financieras. Coordinó con la Comisión Europea la defensa de las ayudas a IZAR. Responsable de la política industrial que comprometió fondos públicos sin viabilidad demostrada.</p>
+      <div class="persona-puerta"><i class="fas fa-door-open" aria-hidden="true"></i> <strong>Puerta giratoria:</strong> Director Gerente del FMI (2004-2007). Condenado posteriormente por fraude fiscal y blanqueo.</div>
+    </div>
+
+    <div class="persona-card">
+      <div class="persona-header">
+        <div class="persona-avatar"><i class="fas fa-user" aria-hidden="true"></i></div>
+        <div>
+          <p class="persona-nombre">José Montilla</p>
+          <p class="persona-cargo">Ministro de Industria, Turismo y Comercio (PSOE, 2004-2006)</p>
+        </div>
+      </div>
+      <p class="persona-body">Firmó las órdenes ministeriales de venta de los astilleros civiles en 2006. Autorizó la segregación de la rama civil de Navantia. Ejecutor directo de la privatización bajo mandato europeo. No publicó las tasaciones independientes de los activos.</p>
+      <div class="persona-puerta"><i class="fas fa-door-open" aria-hidden="true"></i> <strong>Puerta giratoria:</strong> Consejero independiente de <strong>Enagás</strong> (2020-presente). Enagás es participada por SEPI, el mismo organismo que ejecutó la venta.</div>
+    </div>
+
+    <div class="persona-card">
+      <div class="persona-header">
+        <div class="persona-avatar"><i class="fas fa-user" aria-hidden="true"></i></div>
+        <div>
+          <p class="persona-nombre">Joan Clos</p>
+          <p class="persona-cargo">Ministro de Industria, Turismo y Comercio (PSOE, 2006-2008)</p>
+        </div>
+      </div>
+      <p class="persona-body">Completó el proceso de reestructuración iniciado por Montilla. Gestionó los conflictos laborales y las primeras señales de quiebra de los compradores. No intervino para proteger a los trabajadores de los astilleros en proceso concursal.</p>
+      <div class="persona-puerta"><i class="fas fa-door-open" aria-hidden="true"></i> <strong>Puerta giratoria:</strong> Director Ejecutivo ONU-Hábitat (2010-2018). Patronato de varias fundaciones vinculadas a constructoras.</div>
+    </div>
+
+    <div class="persona-card azul">
+      <div class="persona-header">
+        <div class="persona-avatar"><i class="fas fa-building" aria-hidden="true"></i></div>
+        <div>
+          <p class="persona-nombre">SEPI — Dirección ejecutiva 2004-2007</p>
+          <p class="persona-cargo">Sociedad Estatal de Participaciones Industriales</p>
+        </div>
+      </div>
+      <p class="persona-body">Organismo gestor de la venta. Fijó los precios de adjudicación sin publicar tasaciones completas. Seleccionó compradores sin exigir planes de viabilidad vinculantes ni garantías de empleo. Varios directivos pasaron a consejos de banca y energética privada.</p>
+    </div>
+
+    <div class="persona-card verde">
+      <div class="persona-header">
+        <div class="persona-avatar"><i class="fas fa-fist-raised" aria-hidden="true"></i></div>
+        <div>
+          <p class="persona-nombre">CCOO y UGT Metal Cádiz/Sevilla</p>
+          <p class="persona-cargo">Sindicatos · Resistencia documentada</p>
+        </div>
+      </div>
+      <p class="persona-body">Denunciaron el proceso desde 2005. Impugnaron la segregación civil/militar ante la Inspección de Trabajo. Organizaron la huelga y las concentraciones de julio 2006. Sus archivos sindicales son fuente documental primaria para cualquier reclamación judicial.</p>
+      <div class="persona-puerta" style="background:var(--verde-cl); border-color:var(--verde); color:#0a2e1a;"><i class="fas fa-check-circle" aria-hidden="true"></i> <strong>Acción recomendada:</strong> Contactar con sus secciones locales para acceder al archivo de denuncias y actas de negociación.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── MAPA DEL DESGUACE ── -->
+<section id="sec-desguace" aria-labelledby="t-desguace">
+  <h2 class="sec-title" id="t-desguace"><i class="fas fa-industry" aria-hidden="true"></i> Mapa del desguace · Los 4 astilleros vendidos</h2>
+  <div class="tabla-wrap fade-in">
+    <table>
+      <caption>Astilleros públicos enajenados en 2006 por SEPI — comprador, precio y consecuencias documentadas</caption>
+      <thead>
+        <tr>
+          <th scope="col">Astillero</th>
+          <th scope="col">Ciudad</th>
+          <th scope="col">Comprador</th>
+          <th scope="col">Precio</th>
+          <th scope="col">Empleos perdidos</th>
+          <th scope="col">Consecuencia</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Astilleros de Sevilla</strong></td>
+          <td>Sevilla</td>
+          <td>Astilleros de Huelva S.L.</td>
+          <td><strong>4 M€</strong></td>
+          <td>~750</td>
+          <td><span class="badge badge-rojo">⚠ Suspensión pagos 2009</span><br><small>Rescate Junta 2012 → Astilleros del Guadalquivir</small></td>
+        </tr>
+        <tr>
+          <td><strong>Astillero Juliana</strong></td>
+          <td>Gijón</td>
+          <td>Factorías Vulcano S.A.</td>
+          <td><strong>3,7 M€</strong></td>
+          <td>~1.100</td>
+          <td><span class="badge badge-rojo">⚠ Concurso 2009</span><br><small>Relanzado por Armón Gijón con plantilla reducida</small></td>
+        </tr>
+        <tr>
+          <td><strong>La Naval de Sestao</strong></td>
+          <td>Sestao (Bizkaia)</td>
+          <td>Construcciones Navales del Norte</td>
+          <td><strong>2 M€</strong></td>
+          <td>~1.400</td>
+          <td><span class="badge badge-rojo">⚠ Concurso 2017</span><br><small>Futuro incierto. Mayor destrucción de empleo.</small></td>
+        </tr>
+        <tr>
+          <td><strong>Fábrica de Motores</strong></td>
+          <td>Manises (Valencia)</td>
+          <td>Ros Casares Grupo</td>
+          <td><strong>~0 M€</strong> (N.D.)</td>
+          <td>~350</td>
+          <td><span class="badge badge-dorado">Cierre parcial</span><br><small>Reutilización industrial sin actividad naval</small></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="fuente" style="margin-top:0.5rem;">Fuentes: SEPI 2006, Resoluciones DOUE, prensa económica verificada (El Confidencial, Cinco Días, Diario de Cádiz).</p>
+  <div class="alerta" style="margin-top:1rem;">
+    <strong>Aritmética del saqueo:</strong> El Estado ingresó 9,7 M€ por la venta pero gastó 1.900 M€ en la reestructuración. Por cada euro ingresado se gastaron <strong>196€</strong> de dinero público. Tres de los cuatro compradores quebraron en menos de 11 años.
+  </div>
+</section>
+
+<!-- ── GRÁFICOS ── -->
+<section id="sec-graficos" aria-labelledby="t-graficos">
+  <h2 class="sec-title" id="t-graficos"><i class="fas fa-chart-line" aria-hidden="true"></i> Datos en gráficos</h2>
+
+  <!-- Gráfico 1: Evolución del empleo -->
+  <div class="chart-box fade-in">
+    <p class="chart-title"><i class="fas fa-users" aria-hidden="true"></i> Evolución del empleo directo en astilleros civiles (1990-2024)</p>
+    <canvas id="chartEmpleo"
+            role="img"
+            aria-label="Gráfico de línea mostrando la evolución del empleo. Pico histórico 8.000 trabajadores en 1990. Descenso progresivo hasta 5.368 en 1999. Caída brusca a 950 en 2008-2009 tras las privatizaciones. Recuperación parcial hasta 2.100 en 2024.">
+    </canvas>
+    <p class="chart-desc">
+      <strong>Puntos clave:</strong> El empleo cae un <strong>82%</strong> entre 1999 y 2009. La caída más brusca coincide exactamente con las privatizaciones de 2006. La recuperación parcial de 2012-2024 se debe a intervención pública (Junta de Andalucía, contratos Navantia), no a la iniciativa privada.
+    </p>
+    <p class="fuente">Fuentes: AESA 1992-1999, IZAR 2000-2004, SEPI 2005-2010, estimaciones sindicales CCOO-UGT 2010-2024.</p>
+  </div>
+
+  <!-- Gráfico 2: Comparación dinero -->
+  <div class="chart-box fade-in">
+    <p class="chart-title"><i class="fas fa-scale-balanced" aria-hidden="true"></i> Dinero público gastado vs. dinero recuperado (M€)</p>
+    <canvas id="chartDinero"
+            role="img"
+            aria-label="Gráfico de barras horizontal comparando el dinero gastado por el Estado (1.900 millones en reestructuración, 1.300 millones en EREs, 1.200 millones en ayudas ilegales) con los ingresos por venta de activos (9,7 millones). La desproporción es extrema.">
+    </canvas>
+    <p class="chart-desc">
+      <strong>La desproporción:</strong> Las barras de gasto apenas caben en pantalla mientras la barra de ingresos (9,7 M€) es casi invisible. Esto es visualmente el mejor argumento para mostrar que la privatización no fue una decisión económica racional, sino política.
+    </p>
+    <p class="fuente">Fuentes: SEPI Memorias Anuales 2004-2007; Decisión Comisión 2005/565/CE; informes Tribunal de Cuentas.</p>
+  </div>
+
+  <!-- Gráfico 3: Impacto por ciudad -->
+  <div class="chart-box fade-in">
+    <p class="chart-title"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Impacto por ciudad: empleos antes y después</p>
+    <canvas id="chartCiudades"
+            role="img"
+            aria-label="Gráfico de barras agrupadas comparando empleo antes de 2006 y después de 2010 en cada ciudad. Sevilla: de 900 a 180. Gijón: de 1.400 a 320. Sestao: de 1.800 a 0. Manises: de 450 a 90.">
+    </canvas>
+    <p class="chart-desc">
+      <strong>Sestao fue el mayor golpe:</strong> 1.800 empleos directos a cero. En economías locales como el Bajo Nervión, cada empleo industrial directo genera 3-4 empleos indirectos. El coste social real fue 4-6 veces mayor.
+    </p>
+    <p class="fuente">Fuentes: Informes SEPI, estimaciones sindicales por centro de trabajo, datos INE de desempleo comarcal 2006-2010.</p>
+  </div>
+
+  <!-- Gráfico 4: Derechos vulnerados (radar) -->
+  <div class="chart-box fade-in">
+    <p class="chart-title"><i class="fas fa-shield-halved" aria-hidden="true"></i> Intensidad de vulneración de derechos (escala 0-10)</p>
+    <canvas id="chartRadar"
+            role="img"
+            aria-label="Gráfico de radar mostrando la intensidad de vulneración de distintas categorías de derechos. Estatuto de los Trabajadores: 9. Constitución Española: 8. Convenios OIT: 8. Directivas UE: 7. Derecho procesal: 7. Responsabilidad penal: 5.">
+    </canvas>
+    <p class="chart-desc">
+      <strong>Las vulneraciones más intensas</strong> se concentran en el Estatuto de los Trabajadores (art. 44 ET — sucesión de empresa) y en los derechos constitucionales (arts. 28, 37, 128 CE). Son también las vías con mayor probabilidad de éxito judicial.
+    </p>
+    <p class="fuente">Evaluación basada en doctrina del TS, TJUE y jurisprudencia social comparada. No es dictamen jurídico — consulte a un abogado laboralista.</p>
+  </div>
+
+  <!-- Gráfico 5: Destino del presupuesto -->
+  <div class="chart-box fade-in">
+    <p class="chart-title"><i class="fas fa-pie-chart" aria-hidden="true"></i> Destino del presupuesto de reestructuración (1.900 M€)</p>
+    <canvas id="chartPie"
+            role="img"
+            aria-label="Gráfico de sectores del presupuesto de reestructuración. ERE y prejubilaciones: 1.300 millones, 68%. Reconversión de activos y deuda: 400 millones, 21%. Ayudas directas a Navantia (rama militar que se mantuvo): 200 millones, 11%.">
+    </canvas>
+    <p class="chart-desc">
+      <strong>El 68% fue a pagar despidos</strong> en lugar de a reconversión industrial. Comparado con reconversiones exitosas europeas (Thyssen en Alemania, Fincantieri en Italia) donde se invirtió en formación y diversificación, el modelo español fue de liquidación, no de transformación.
+    </p>
+    <p class="fuente">Fuente: SEPI Memoria de Reestructuración 2005-2007; datos CCOO.</p>
+  </div>
+
+</section>
+
+<!-- ── MARCO LEGAL ── -->
+<section id="sec-legal" aria-labelledby="t-legal">
+  <h2 class="sec-title verde" id="t-legal"><i class="fas fa-gavel" aria-hidden="true"></i> Marco jurídico · Derechos vulnerados</h2>
+  <p style="font-size:0.88rem; color:var(--texto-2); margin-bottom:1rem;">Despliega cada bloque para ver los artículos aplicables. Esto no sustituye asesoramiento legal — es una guía orientativa.</p>
+
+  <!-- CE -->
+  <details>
+    <summary><i class="fas fa-landmark" aria-hidden="true"></i> Constitución Española — Artículos aplicables</summary>
+    <div class="detail-body">
+      <div class="legal-item"><span class="art">Art. 7 CE</span> Los sindicatos defienden intereses económicos. Marginarlos en la reestructuración es inconstitucional.</div>
+      <div class="legal-item"><span class="art">Art. 21 CE</span> Reunión y manifestación pacífica. Las cargas policiales de julio 2006 vulneraron este derecho directamente.</div>
+      <div class="legal-item"><span class="art">Art. 28.1 CE</span> Libertad sindical. Las detenciones de delegados sindicales son contrarias a este derecho fundamental.</div>
+      <div class="legal-item"><span class="art">Art. 28.2 CE</span> Derecho de huelga. La represión policial de huelgas legales es inconstitucional.</div>
+      <div class="legal-item"><span class="art">Art. 35 CE</span> Derecho al trabajo digno. Los EREs masivos sin alternativa real vulneran el mandato de pleno empleo.</div>
+      <div class="legal-item"><span class="art">Art. 37 CE</span> Negociación colectiva vinculante. La venta sin acuerdo sindical real viola este artículo.</div>
+      <div class="legal-item"><span class="art">Art. 40 CE</span> El Estado debe promover el pleno empleo y la formación profesional. No hubo plan de reindustrialización.</div>
+      <div class="legal-item"><span class="art">Art. 128.1 CE</span> <em>"Toda la riqueza del país está subordinada al interés general."</em> Vender por 9,7 M€ lo que costó 1.900 M€ es contrario a este mandato.</div>
+      <div class="legal-item"><span class="art">Art. 131 CE</span> El Estado puede planificar la actividad económica. No se ejerció esta potestad para salvar el empleo.</div>
+    </div>
+  </details>
+
+  <!-- ET -->
+  <details>
+    <summary><i class="fas fa-file-contract" aria-hidden="true"></i> Estatuto de los Trabajadores (ET) — Garantías incumplidas</summary>
+    <div class="detail-body">
+      <div class="legal-item"><span class="art">Art. 44 ET</span> <strong>Sucesión de empresa:</strong> el comprador asume TODAS las obligaciones laborales y debe mantener el convenio colectivo durante al menos 3 años. Varios compradores lo incumplieron desde el primer día. <span class="badge badge-grave">MUY GRAVE</span></div>
+      <div class="legal-item"><span class="art">Art. 51 ET</span> <strong>ERE:</strong> requiere causa justificada, consulta real con sindicatos e información económica completa. Los EREs de 2005-2006 se negociaron bajo presión extrema con plazos artificialmente comprimidos. <span class="badge badge-grave">MUY GRAVE</span></div>
+      <div class="legal-item"><span class="art">Art. 64 ET</span> <strong>Derecho de información</strong> del comité de empresa. CCOO denunció que SEPI no facilitó las valoraciones de activos antes de la venta. <span class="badge badge-grave">MUY GRAVE</span></div>
+      <div class="legal-item"><span class="art">Art. 65 ET</span> <strong>Secreto profesional:</strong> la información debe ser completa y no puede usarse para presionar la firma del ERE. Varias secciones sindicales denunciaron información sesgada. <span class="badge badge-mod">MODERADA</span></div>
+      <div class="legal-item"><span class="art">Art. 89 ET</span> <strong>Negociación de buena fe:</strong> el empresario debe responder a propuestas sindicales alternativas. En La Naval de Sestao los trabajadores denunciaron imposición unilateral. <span class="badge badge-mod">MODERADA</span></div>
+    </div>
+  </details>
+
+  <!-- UE -->
+  <details class="azul">
+    <summary><i class="fas fa-flag" aria-hidden="true"></i> Derecho de la Unión Europea — Directivas de obligado cumplimiento</summary>
+    <div class="detail-body">
+      <div class="legal-item"><span class="art azul">Dir. 2001/23/CE</span> <strong>Transmisión de empresas:</strong> el cedente DEBE informar a representantes con antelación suficiente. El cesionario DEBE mantener condiciones laborales. Incumplida según denuncias a la Inspección de Trabajo.</div>
+      <div class="legal-item"><span class="art azul">Dir. 98/59/CE</span> <strong>Despidos colectivos:</strong> la consulta es obligatoria ANTES de la decisión de despido y debe tener posibilidad real de influir. La doctrina TJUE (C-55/02) lo exige explícitamente.</div>
+      <div class="legal-item"><span class="art azul">Decisión 2005/565/CE</span> La propia Decisión de la Comisión declara ilegales las ayudas. Argumento para trabajadores: el Estado malgastó 1.200 M€ en ayudas ilegales y cargó el coste sobre los trabajadores. Impugnable ante TJUE (art. 263 TFUE).</div>
+      <div class="legal-item"><span class="art azul">Reg. 651/2014</span> Permite ayudas de Estado compatibles para formación, zonas desfavorecidas y transición energética. La Bahía de Cádiz cualifica. Útil para argumentar reindustrialización actual.</div>
+    </div>
+  </details>
+
+  <!-- OIT -->
+  <details class="verde">
+    <summary><i class="fas fa-globe" aria-hidden="true"></i> Convenios OIT ratificados por España</summary>
+    <div class="detail-body">
+      <div class="legal-item"><span class="art verde">Conv. 87 OIT</span> <strong>Libertad sindical (1948):</strong> protege contra represalias por actividad sindical. Aplicable a detenidos en protestas de 2006. Queja directa ante el Comité de Libertad Sindical.</div>
+      <div class="legal-item"><span class="art verde">Conv. 98 OIT</span> <strong>Negociación colectiva (1949):</strong> prohíbe injerencia patronal en actividades sindicales. Aplicable cuando los ERE se impusieron sin negociación real.</div>
+      <div class="legal-item"><span class="art verde">Conv. 122 OIT</span> <strong>Política de empleo (1964):</strong> los Estados deben aplicar política activa de pleno empleo productivo. No hubo plan alternativo. España lo ratificó en 1970.</div>
+      <div class="legal-item"><span class="art verde">Conv. 135 OIT</span> <strong>Representantes de trabajadores (1971):</strong> protege a delegados contra todo acto perjudicial. Directamente aplicable a los represaliados de 2006.</div>
+      <div class="legal-item"><span class="art verde">Conv. 158 OIT</span> <strong>Terminación del empleo (1982):</strong> exige causa justificada, preaviso razonable y recurso ante organismo neutral. España lo ratificó en 1985, denunció en 2002 y volvió a ratificar en 2009 (efectivo 2010).</div>
+    </div>
+  </details>
+
+  <!-- Precedentes judiciales -->
+  <details class="azul">
+    <summary><i class="fas fa-balance-scale" aria-hidden="true"></i> Precedentes judiciales clave aplicables</summary>
+    <div class="detail-body">
+      <div class="legal-item"><strong>Francovich</strong> (TJUE, C-6/90) — El Estado responde económicamente por los daños causados al no transponer correctamente una Directiva europea. Base para reclamar al Estado español.</div>
+      <div class="legal-item"><strong>Dillenkofer</strong> (TJUE, C-178/94) — Responsabilidad del Estado por "violación suficientemente caracterizada" de Directiva. Aplicable a la transposición deficiente de la Dir. 98/59/CE en los EREs de 2006.</div>
+      <div class="legal-item"><strong>STS 1522/2006</strong> (Sala Social) — El art. 44 ET opera aunque la transmisión sea de empresa pública a privada. El nuevo empleador asume TODAS las obligaciones sin excepción.</div>
+      <div class="legal-item"><strong>STSJ Andalucía (2010)</strong> — Declaró nulo parcialmente el ERE de Astilleros de Huelva por falta de información suficiente al comité de empresa. Reconoció indemnización complementaria.</div>
+      <div class="legal-item"><strong>STC 198/2004</strong> (Tribunal Constitucional) — El derecho de huelga (art. 28.2 CE) protege huelgas de solidaridad y en defensa de intereses colectivos aunque no sean del propio sector.</div>
+      <div class="legal-item"><strong>ATC 85/2006</strong> (Tribunal Constitucional) — Las detenciones de trabajadores en huelga sólo son constitucionales si hay indicios de delito concreto, no como medida preventiva de orden público.</div>
+    </div>
+  </details>
+
+</section>
+
+<!-- ── GUÍA DE ACTUACIÓN ── -->
+<section id="sec-guia" aria-labelledby="t-guia">
+  <h2 class="sec-title verde" id="t-guia"><i class="fas fa-route" aria-hidden="true"></i> Guía de actuación · Qué hacer paso a paso</h2>
+  <div class="alerta-verde">
+    <strong>Antes de actuar:</strong> consulta con un abogado laboralista o con tu sindicato. Esta guía es orientativa. Los plazos de prescripción son críticos — cada día cuenta.
+  </div>
+
+  <div class="fase fade-in">
+    <div class="fase-num" aria-hidden="true">1</div>
+    <p class="fase-plazo">Fase 1 · Inmediata (0-30 días)</p>
+    <p class="fase-titulo">Documentar y asegurar pruebas</p>
+    <ul>
+      <li>Recopila y guarda: nóminas, contratos, comunicaciones del ERE, actas del comité de empresa, cartas de despido, convenio colectivo vigente en el momento del despido.</li>
+      <li>Solicita al Registro Mercantil la documentación de la empresa compradora: escrituras, informes de viabilidad presentados a SEPI.</li>
+      <li>Pide al sindicato (CCOO/UGT) copias de las actas de negociación del ERE y de las denuncias presentadas ante la Inspección de Trabajo.</li>
+      <li>Conserva cualquier comunicación (email, carta, WhatsApp) que demuestre represalias por actividad sindical.</li>
+      <li>Fotografía o copia cualquier documento antes de que prescriban accesos o se destruyan archivos.</li>
+    </ul>
+  </div>
+
+  <div class="fase verde fade-in">
+    <div class="fase-num" aria-hidden="true">2</div>
+    <p class="fase-plazo">Fase 2 · Corto plazo (1-3 meses)</p>
+    <p class="fase-titulo">Denuncias administrativas</p>
+    <ul>
+      <li><strong>Inspección de Trabajo y Seguridad Social</strong> (gratuito): denuncia por incumplimiento del art. 44 ET si el comprador no asumió las condiciones laborales del convenio anterior.</li>
+      <li><strong>Demanda social en Juzgado de lo Social</strong> por nulidad del ERE (art. 51.6 ET; art. 124 LRJS). Plazo: 3 meses desde el despido efectivo. Requiere abogado.</li>
+      <li><strong>Consulta gratuita con tu sindicato</strong> — CCOO y UGT tienen servicios jurídicos gratuitos para afiliados. Si no estás afiliado, considera afiliarte ahora.</li>
+      <li><strong>Turno de Oficio:</strong> si no tienes recursos, solicita abogado de oficio especializado en derecho laboral en el Colegio de Abogados de tu provincia.</li>
+    </ul>
+  </div>
+
+  <div class="fase azul fade-in">
+    <div class="fase-num" aria-hidden="true">3</div>
+    <p class="fase-plazo">Fase 3 · Medio plazo (3-12 meses)</p>
+    <p class="fase-titulo">Vías judiciales y administrativas superiores</p>
+    <ul>
+      <li>Si el Juzgado de lo Social falla en contra, recurre ante el <strong>Tribunal Superior de Justicia</strong> de tu Comunidad Autónoma (recurso de suplicación).</li>
+      <li><strong>Responsabilidad patrimonial del Estado</strong> (Ley 40/2015, art. 32): si el daño deriva del incumplimiento de Directivas europeas, el Estado debe indemnizar. Plazo: 1 año desde la firmeza de la resolución judicial o desde que se pudo conocer el daño.</li>
+      <li><strong>Queja al Defensor del Pueblo</strong> (gratuito, sin plazo): por vulneración de arts. 28 y 35 CE en la gestión del proceso de reestructuración.</li>
+      <li>Si hay indicios de <strong>prevaricación o malversación</strong> en la venta de activos públicos a precio irrisorio, acude a la Fiscalía Anticorrupción.</li>
+    </ul>
+  </div>
+
+  <div class="fase dorado fade-in">
+    <div class="fase-num" aria-hidden="true">4</div>
+    <p class="fase-plazo">Fase 4 · Largo plazo (1-3 años)</p>
+    <p class="fase-titulo">Instancias europeas e internacionales</p>
+    <ul>
+      <li><strong>Comité de Libertad Sindical (OIT)</strong>: cualquier sindicato afiliado a la CSI puede presentar queja directa. No requiere agotar vía interna. Aplica a represalias sindicales de 2006 y posteriores.</li>
+      <li><strong>Cuestión prejudicial TJUE</strong>: si tu caso llega a un juez nacional, puede elevar al Tribunal de Justicia de la UE la interpretación de las Directivas 98/59/CE o 2001/23/CE. Tú lo impulsas presionando al juez de instancia.</li>
+      <li><strong>Acción colectiva de responsabilidad</strong> (art. 236 LSC): los consejeros de SEPI responden por actos contrarios al interés social. El Estado como accionista puede exigirlo; también la acusación popular.</li>
+      <li><strong>Petición al Parlamento Europeo</strong> (Comisión de Peticiones): gratuita y sin requisitos especiales. Sirve para visibilizar el caso y generar presión política.</li>
+    </ul>
+  </div>
+
+  <div class="alerta-verde" style="margin-top:1rem;">
+    <strong>Acción colectiva = más fuerza:</strong> Las reclamaciones individuales tienen menos impacto que las colectivas. Coordínate con otros trabajadores afectados y con el sindicato para presentar demandas conjuntas o acciones de clase.
+  </div>
+</section>
+
+<!-- ── RECURSOS ── -->
+<section id="sec-recursos" aria-labelledby="t-recursos">
+  <h2 class="sec-title azul" id="t-recursos"><i class="fas fa-phone" aria-hidden="true"></i> Recursos y contactos útiles</h2>
+  <div class="grid-2 fade-in">
+
+    <div class="recurso-card">
+      <div class="recurso-icon r" aria-hidden="true"><i class="fas fa-building-columns"></i></div>
+      <div>
+        <p class="recurso-nombre">Inspección de Trabajo y Seguridad Social</p>
+        <p class="recurso-dato">Denuncia incumplimientos laborales. Es gratuita y anónima.</p>
+        <a href="tel:901254040" class="tel-link"><i class="fas fa-phone" aria-hidden="true"></i> 901 25 40 40</a>
+        <p class="recurso-dato" style="margin-top:0.3rem;">Web: <a href="https://www.mites.gob.es/itss" target="_blank" rel="noopener">mites.gob.es/itss</a></p>
+      </div>
+    </div>
+
+    <div class="recurso-card">
+      <div class="recurso-icon v" aria-hidden="true"><i class="fas fa-fist-raised"></i></div>
+      <div>
+        <p class="recurso-nombre">CCOO — Comisiones Obreras</p>
+        <p class="recurso-dato">Asesoría jurídica laboral gratuita para afiliados. Acceso a archivo histórico de denuncias 2005-2010.</p>
+        <p class="recurso-dato">Web: <a href="https://www.ccoo.es" target="_blank" rel="noopener">ccoo.es</a></p>
+        <p class="recurso-dato">Sección Metal Cádiz: <strong>956 XXX XXX</strong> (consulta la sede provincial)</p>
+      </div>
+    </div>
+
+    <div class="recurso-card">
+      <div class="recurso-icon v" aria-hidden="true"><i class="fas fa-people-group"></i></div>
+      <div>
+        <p class="recurso-nombre">UGT — Unión General de Trabajadores</p>
+        <p class="recurso-dato">Servicio jurídico laboral. Coordinación con sindicatos europeos afiliados a CES para denuncias ante la UE.</p>
+        <p class="recurso-dato">Web: <a href="https://www.ugt.es" target="_blank" rel="noopener">ugt.es</a></p>
+        <a href="tel:914565444" class="tel-link"><i class="fas fa-phone" aria-hidden="true"></i> 91 456 54 44</a>
+      </div>
+    </div>
+
+    <div class="recurso-card">
+      <div class="recurso-icon a" aria-hidden="true"><i class="fas fa-shield"></i></div>
+      <div>
+        <p class="recurso-nombre">Defensor del Pueblo</p>
+        <p class="recurso-dato">Queja gratuita por vulneración de derechos constitucionales. Sin plazo. Sin abogado requerido.</p>
+        <p class="recurso-dato">Web: <a href="https://www.defensordelpueblo.es" target="_blank" rel="noopener">defensordelpueblo.es</a></p>
+        <a href="tel:900101025" class="tel-link"><i class="fas fa-phone" aria-hidden="true"></i> 900 101 025</a>
+      </div>
+    </div>
+
+    <div class="recurso-card">
+      <div class="recurso-icon d" aria-hidden="true"><i class="fas fa-globe"></i></div>
+      <div>
+        <p class="recurso-nombre">OIT — Comité de Libertad Sindical</p>
+        <p class="recurso-dato">Quejas por vulneración de Convenios 87 y 98. Presentación a través del sindicato nacional (CCOO/UGT vía CSI-CES).</p>
+        <p class="recurso-dato">Web: <a href="https://www.ilo.org/global/standards" target="_blank" rel="noopener">ilo.org/global/standards</a></p>
+      </div>
+    </div>
+
+    <div class="recurso-card">
+      <div class="recurso-icon a" aria-hidden="true"><i class="fas fa-gavel"></i></div>
+      <div>
+        <p class="recurso-nombre">Fiscalía Anticorrupción</p>
+        <p class="recurso-dato">Denuncia penal por prevaricación, malversación o tráfico de influencias relacionados con la venta de activos públicos.</p>
+        <p class="recurso-dato">Web: <a href="https://www.fiscal.es" target="_blank" rel="noopener">fiscal.es</a></p>
+        <a href="tel:914434500" class="tel-link"><i class="fas fa-phone" aria-hidden="true"></i> 91 443 45 00</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── CONCLUSIÓN ── -->
+<section aria-labelledby="t-conclusion">
+  <div class="card fade-in" style="border-top: 5px solid var(--rojo);">
+    <h2 id="t-conclusion" style="font-size:1.2rem; font-weight:800; margin-bottom:0.8rem; color:var(--rojo);">
+      <i class="fas fa-skull" aria-hidden="true"></i> El mismo guion, misma ciudad, distinto año
+    </h2>
+    <p style="font-size:0.9rem; color:var(--texto-2); margin-bottom:0.8rem;">
+      El desguace de la industria naval pública no fue un accidente. Fue una decisión política envuelta en <strong>deuda, condicionalidad europea y connivencia con élites financieras</strong>. Primero PP, después PSOE, ejecutaron el mandato de Bruselas. Los bancos se llevaron las comisiones de reestructuración; los fondos de inversión acecharon; los políticos de ayer presiden consejos hoy.
+    </p>
+    <p style="font-size:0.9rem; color:var(--texto-2); margin-bottom:0.8rem;">
+      Los trabajadores, cuando alzaron la voz, recibieron porras y calabozos. El patrón se repite: privatizar → empobrecer → reprimir. La dignidad de un pueblo se mide en cómo defiende lo suyo.
+    </p>
+    <p style="font-size:0.95rem; font-weight:700; color:var(--rojo); border-top: 1px solid #eee; padding-top: 0.8rem;">
+      "Preferimos querer lo nuestro que no importa el perder" — esa frase no es resignación, es la llama que resiste al saqueo sistemático.
+    </p>
+    <p class="fuente" style="margin-top:0.8rem;">
+      Documentación: Decisión Comisión 2005/565/CE · SEPI Memorias 2004-2007 · CE arts. 7, 21, 28, 35, 37, 40, 128, 131 · ET arts. 44, 51, 64 · Directivas UE 98/59/CE y 2001/23/CE · Convenios OIT 87, 98, 122, 135, 158 · TJUE Francovich, Dillenkofer · Archivos CCOO-UGT · Prensa: El País, Diario de Cádiz, El Confidencial · Observatorio de Ética Pública.
+    </p>
+  </div>
+</section>
+
+</div><!-- /wrap -->
+</main>
+
+<footer>
+  <p><strong>Astilleros Españoles · Guía de la Privatización</strong></p>
+  <p>Datos documentados y cruzados — Hecho para compartir, para la memoria y para actuar.</p>
+  <p style="margin-top:0.4rem; font-size:0.72rem;">No es conspiración, es historia industrial de España. Mayo 2026 · Versión 2.0 con marco jurídico completo.</p>
+</footer>
+
+<script>
+/* ── MERMAID eliminado — reemplazado por gráficos Chart.js ── */
+
+/* ══════════════════════════════
+   CHART 1: Evolución del empleo
+══════════════════════════════ */
+(function() {
+  const años = ['1990','1993','1995','1997','1999','2001','2003','2005','2006','2007','2008','2009','2010','2012','2015','2018','2021','2024'];
+  const datos = [8000, 7600, 7200, 6200, 5368, 5100, 4500, 3200, 1800, 1200, 980, 800, 850, 1100, 1450, 1800, 1950, 2100];
+  const colores = años.map((a) => {
+    if (a === '2006' || a === '2009') return '#7a1e1e';
+    if (a === '2012' || a === '2024') return '#1a5c35';
+    return '#1a3f7a';
+  });
+  const radios = años.map((a) => ['2006','2009','2012','2024'].includes(a) ? 8 : 4);
+
+  new Chart(document.getElementById('chartEmpleo'), {
+    type: 'line',
+    data: {
+      labels: años,
+      datasets: [{
+        label: 'Empleos directos',
+        data: datos,
+        borderColor: '#1a3f7a',
+        backgroundColor: 'rgba(26,63,122,0.08)',
+        fill: true,
+        tension: 0.35,
+        pointBackgroundColor: colores,
+        pointRadius: radios,
+        pointHoverRadius: 10,
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: ctx => ` ${ctx.raw.toLocaleString('es-ES')} trabajadores`,
+            afterLabel: ctx => {
+              const notas = {
+                '1999': '⚑ Creación IZAR (fusión AESA-Bazán)',
+                '2006': '⚠ Privatización de los 4 astilleros',
+                '2009': '⚠ Quiebra de Huelva y Juliana',
+                '2012': '↑ Rescate Junta Andalucía',
+                '2024': '↑ Recuperación parcial actual'
+              };
+              return notas[ctx.label] || '';
+            }
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          title: { display: true, text: 'Empleos directos', color: '#333' },
+          ticks: { color: '#333' }
+        },
+        x: { ticks: { color: '#333', maxRotation: 45 } }
+      }
+    }
+  });
+})();
+
+/* ══════════════════════════════
+   CHART 2: Dinero público vs ingreso
+══════════════════════════════ */
+(function() {
+  new Chart(document.getElementById('chartDinero'), {
+    type: 'bar',
+    data: {
+      labels: [
+        'Ingresos por venta',
+        'Reconversión / Deuda',
+        'ERE y Prejubilaciones',
+        'Reestructuración TOTAL',
+        'Ayudas ilegales (PP)'
+      ],
+      datasets: [{
+        label: 'Millones de euros',
+        data: [9.7, 400, 1300, 1900, 1200],
+        backgroundColor: [
+          '#1a5c35',
+          '#b87030',
+          '#7a1e1e',
+          '#5a0e0e',
+          '#3a0e5a'
+        ],
+        borderRadius: 6,
+        borderSkipped: false,
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: ctx => ` ${ctx.raw.toLocaleString('es-ES')} M€`
+          }
+        }
+      },
+      scales: {
+        x: {
+          title: { display: true, text: 'Millones de euros (M€)', color: '#333' },
+          ticks: { color: '#333', callback: v => v + ' M€' }
+        },
+        y: { ticks: { color: '#333' } }
+      }
+    }
+  });
+})();
+
+/* ══════════════════════════════
+   CHART 3: Impacto por ciudad
+══════════════════════════════ */
+(function() {
+  new Chart(document.getElementById('chartCiudades'), {
+    type: 'bar',
+    data: {
+      labels: ['Sevilla', 'Gijón', 'Sestao', 'Manises (Valencia)'],
+      datasets: [
+        {
+          label: 'Empleo antes (2005)',
+          data: [900, 1400, 1800, 450],
+          backgroundColor: '#1a3f7a',
+          borderRadius: 5,
+        },
+        {
+          label: 'Empleo después (2010)',
+          data: [180, 320, 0, 90],
+          backgroundColor: '#7a1e1e',
+          borderRadius: 5,
+        },
+        {
+          label: 'Recuperación actual (2024)',
+          data: [420, 480, 120, 90],
+          backgroundColor: '#1a5c35',
+          borderRadius: 5,
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position: 'bottom', labels: { color: '#333', font: { size: 12 } } },
+        tooltip: {
+          callbacks: {
+            label: ctx => ` ${ctx.dataset.label}: ${ctx.raw.toLocaleString('es-ES')} empleos`
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          title: { display: true, text: 'Empleos directos', color: '#333' },
+          ticks: { color: '#333' }
+        },
+        x: { ticks: { color: '#333' } }
+      }
+    }
+  });
+})();
+
+/* ══════════════════════════════
+   CHART 4: Radar — derechos vulnerados
+══════════════════════════════ */
+(function() {
+  new Chart(document.getElementById('chartRadar'), {
+    type: 'radar',
+    data: {
+      labels: [
+        'Estatuto Trabajadores',
+        'Constitución Española',
+        'Convenios OIT',
+        'Directivas UE',
+        'Derecho Procesal',
+        'Responsabilidad Penal'
+      ],
+      datasets: [{
+        label: 'Intensidad de vulneración',
+        data: [9, 8, 8, 7, 7, 5],
+        backgroundColor: 'rgba(122,30,30,0.18)',
+        borderColor: '#7a1e1e',
+        borderWidth: 2.5,
+        pointBackgroundColor: '#7a1e1e',
+        pointRadius: 5,
+      }]
+    },
+    options: {
+      responsive: true,
+      scales: {
+        r: {
+          beginAtZero: true,
+          max: 10,
+          ticks: { stepSize: 2, color: '#555', backdropColor: 'transparent' },
+          grid: { color: 'rgba(0,0,0,0.1)' },
+          angleLines: { color: 'rgba(0,0,0,0.1)' },
+          pointLabels: { color: '#1a2226', font: { size: 11, weight: '600' } }
+        }
+      },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: ctx => ` Vulneración: ${ctx.raw}/10`
+          }
+        }
+      }
+    }
+  });
+})();
+
+/* ══════════════════════════════
+   CHART 5: Pie — destino fondos
+══════════════════════════════ */
+(function() {
+  new Chart(document.getElementById('chartPie'), {
+    type: 'doughnut',
+    data: {
+      labels: [
+        'ERE / Prejubilaciones (68%)',
+        'Reconversión activos / Deuda (21%)',
+        'Ayudas directas Navantia (11%)'
+      ],
+      datasets: [{
+        data: [1300, 400, 200],
+        backgroundColor: ['#7a1e1e', '#b87030', '#1a5c35'],
+        borderWidth: 3,
+        borderColor: '#fff',
+        hoverOffset: 12
+      }]
+    },
+    options: {
+      responsive: true,
+      cutout: '55%',
+      plugins: {
+        legend: { position: 'bottom', labels: { color: '#333', font: { size: 11 }, padding: 14 } },
+        tooltip: {
+          callbacks: {
+            label: ctx => ` ${ctx.raw.toLocaleString('es-ES')} M€`
+          }
+        }
+      }
+    }
+  });
+})();
+
+/* ══════════════════════════════
+   FADE-IN EN SCROLL
+══════════════════════════════ */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+/* ══════════════════════════════
+   NAV ACTIVO EN SCROLL
+══════════════════════════════ */
+const seccionesNav = document.querySelectorAll('section[id]');
+const linksNav = document.querySelectorAll('.sticky-nav a');
+
+const navObs = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      linksNav.forEach(l => l.classList.remove('activo'));
+      const enlace = document.querySelector(`.sticky-nav a[href="#${entry.target.id}"]`);
+      if (enlace) {
+        enlace.classList.add('activo');
+        enlace.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+    }
+  });
+}, { rootMargin: '-40% 0px -55% 0px' });
+
+seccionesNav.forEach(s => navObs.observe(s));
+</script>
+</body>
+</html>
